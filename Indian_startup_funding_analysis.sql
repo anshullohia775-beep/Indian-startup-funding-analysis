@@ -28,15 +28,8 @@ group by City
 order by total_funding desc
 
 
----Q4) Find the bottom 5 Indian cities with the lowest total startup funding between 2020 and 2025.
 
-select top 5 city,COUNT(*) as Total_deals,SUM(cast(InvestmentAmount_USD as bigint))as Total_amt,Startup,Industry,YEAR(date) 
-from indian_startup_funding
-group by City,Startup,Industry,YEAR(date)
-order by Total_amt asc
-
-
----Q5) Funding trends by startup stage
+---Q4) Funding trends by startup stage
 
 select year(date) as Funding_year,investmenttype,count(*) as Total_deals,SUM(cast(investmentamount_usd as bigint)) as Total_funding
 from indian_startup_funding
@@ -44,7 +37,7 @@ group by InvestmentType,YEAR(date)
 order by Funding_year, Total_funding desc
 
 
----Q6) Top-funded startups
+---Q5) Top-funded startups
 
 with startup_funding as
 (
